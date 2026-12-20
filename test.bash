@@ -19,6 +19,14 @@ out=$(./datecalc add 2026-12-20 3)
 [ "$?" = 0 ]      || ng "$LINENO"
 [ "${out}" = 2026-12-23 ] || ng "$LINENO"
 
+out=$(./datecalc add 2026-12-20 -3)
+[ "$?" = 0 ]      || ng "$LINENO"
+[ "${out}" = 2026-12-17 ] || ng "$LINENO"
+
+out=$(./datecalc add 2026-12-20 0)
+[ "$?" = 0 ]      || ng "$LINENO"
+[ "${out}" = 2026-12-20 ] || ng "$LINENO"
+
 out=$(./datecalc diff 2026-12-20 2026-12-25)
 [ "$?" = 0 ]      || ng "$LINENO"
 [ "${out}" = 5 ]  || ng "$LINENO"
@@ -38,10 +46,6 @@ out=$(./datecalc weekday)
 [ "${out}" = "" ] || ng "$LINENO"
 
 out=$(./datecalc weekday 2026-12-20 hello)
-[ "$?" = 1 ]      || ng "$LINENO"
-[ "${out}" = "" ] || ng "$LINENO"
-
-out=$(./datecalc add 2026-12-20 -3)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
