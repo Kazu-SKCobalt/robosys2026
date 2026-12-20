@@ -22,10 +22,11 @@ $ chmod +x datecalc
 ```
 
 ## 使用方法
-- '$./datecalc <command> YYYY-MM-DD' のような形で実行する。
+- 以下の形で実行する
+  `$ ./datecalc <command> YYYY-MM-DD` 
   commandはそれぞれ
 
-  - 曜日を調べる(weekday)
+  - **曜日を調べる(weekday)**
       実行例：
 
       ```bash
@@ -33,7 +34,7 @@ $ chmod +x datecalc
       Sunday
       ```
 
-  - 日付を進める(add)
+  - **日付を進める(add)**
     　実行例：
 
       ```bash
@@ -41,7 +42,7 @@ $ chmod +x datecalc
       2026-12-23
       ```
 
-  - 日数差を調べる(diff)
+  - **日数差を調べる(diff)**
     　実行例：
 
       ```bash
@@ -49,7 +50,7 @@ $ chmod +x datecalc
       31
       ```
 
-  - 和暦に変換(wareki)
+  - **和暦に変換(wareki)**
       実行例：
 
       ```bash
