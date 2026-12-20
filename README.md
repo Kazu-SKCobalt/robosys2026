@@ -1,12 +1,49 @@
 # robosys2026
 
-# 
-![test](https://github.com/<ユーザ名>/robosys2026/actions/workflows/test.yml/badge.svg)
-↑ テスト結果を反映したバッジの画像が埋め込まれる（<ユーザ名>は各自変更を）
+## datecalcアプリ
+![test](https://github.com/Kazu-SKCobalt/robosys2026/actions/workflows/test.yml/badge.svg)
 
-標準入力から読み込んだ数字を足す。
+-このアプリはYYYY-MM-DDの形式で入力された日付に関する情報を調べたり計算するkとができるアプリです。
+以下の4つの機能を使用できます。
 
-（ここに前ページの項目をいろいろ書く）
+-日付からその日の曜日を調べる
+-指定した日数、日付を進めたり戻したあとの日付を調べる
+-二つの日付の日数差を調べる
+-西暦の日付を和暦に変換する
+
+## ダウンロード・インストール
+
+GitHubからリポジトリをダウンロードします。
+
+```bash
+$ git clone https://github.com/Kazu-SKCobalt/robosys2026.git
+$ cd robosys2026
+$ chmod +x datecalc
+```
+
+## 使用方法
+ ./datecalc <command> YYYY-MM-DD のような形で実行する。
+ commandはそれぞれ
+
+ 曜日を調べる -- weekday
+ ```bash
+ $./datecalc weekday YYYY-MM-DD
+ ```
+
+ 日付を進める -- add
+  ```bash
+ $./datecalc add YYYY-MM-DD 3
+ ```
+ 日数差を調べる --diff
+  ```bash
+ $./datecalc diff YYYY-MM-DD YYYY-MM-DD
+ ```
+
+ 和暦に変換　--　wareki
+  ```bash
+ $./datecalc wareki YYYY-MM-DD
+ ```
+
 
 ## 必要なソフトウェア
 - Python
