@@ -28,9 +28,7 @@ $ chmod +x datecalc
 
   - **曜日を調べる(weekday)**
 
-    ```bash
-    $ ./datecalc weekday YYYY-MM-DD
-    ```
+    ` $ ./datecalc weekday YYYY-MM-DD`
 
     実行例：
 
@@ -41,9 +39,7 @@ $ chmod +x datecalc
 
   - **日付を進める(add)**
 
-    ```bash
-    $ ./datecalc add YYYY-MM-DD 日数
-    ```
+   ` $ ./datecalc add YYYY-MM-DD 日数`
 
     実行例：
 
@@ -54,9 +50,7 @@ $ chmod +x datecalc
 
   - **日数差を調べる(diff)**
 
-    ```bash
-    $ ./datecalc diff YYYY-MM-DD YYYY-MM-DD
-    ```
+    ` $ ./datecalc diff YYYY-MM-DD YYYY-MM-DD`
 
     実行例：
 
@@ -67,9 +61,7 @@ $ chmod +x datecalc
 
   - **和暦に変換(wareki)**
 
-    ```bash
-    $ ./datecalc wareki YYYY-MM-DD
-    ```
+    ` $ ./datecalc wareki YYYY-MM-DD`
 
     実行例：
 
