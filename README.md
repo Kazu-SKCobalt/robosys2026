@@ -26,48 +26,48 @@ $ chmod +x datecalc
   commandはそれぞれ
 
   - 曜日を調べる -- weekday
-    実行例
-    ```bash
-    $./datecalc weekday 2026-12-20
-    ```
+      実行例
+      ```bash
+      $./datecalc weekday 2026-12-20
+      ```
 
-    実行結果
-    ```bash
-    Sunday
-    ```
+      実行結果
+      ```bash
+      Sunday
+      ```
 
   - 日付を進める -- add
-  　実行例
-    ```bash
-    $./datecalc add 2026-12-20 3
-    ```
+    　実行例
+      ```bash
+      $./datecalc add 2026-12-20 3
+      ```
 
-     実行結果
-    ```bash
-    2026-12-23
-    ```
+      実行結果
+      ```bash
+      2026-12-23
+      ```
 
   - 日数差を調べる -- diff
-  　実行例
-    ```bash
-    $./datecalc diff 2026-12-20 2027-1-20
-    ```
+    　実行例
+      ```bash
+      $./datecalc diff 2026-12-20 2027-1-20
+      ```
 
-    実行結果
-    ```bash
-    31
-    ```
+      実行結果
+      ```bash
+      31
+      ```
 
   - 和暦に変換　--　wareki
-    実行例
-    ```bash
-    $./datecalc wareki 2026-12-20
-    ```
+      実行例
+      ```bash
+      $./datecalc wareki 2026-12-20
+      ```
 
-     実行結果
-    ```bash
-    令和8年12月20日
-    ```
+      実行結果
+      ```bash
+      令和8年12月20日
+      ```
 
 
 ## 必要なソフトウェア
