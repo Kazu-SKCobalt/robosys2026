@@ -31,14 +31,14 @@ def main():
 
     if command == "weekday":
         if len(sys.argv) != 3:
-            raise ValueError("使用方法: datecalc weekday YYYY-MM-DD")
+            raise ValueError("次の形にすること: datecalc weekday YYYY-MM-DD")
 
         date = parse_date(sys.argv[2])
         print(weekday(date))
 
     elif command == "add":
         if len(sys.argv) != 4:
-            raise ValueError("使用方法: datecalc add YYYY-MM-DD 日数")
+            raise ValueError("次の形にすること: datecalc add YYYY-MM-DD 日数")
 
         date = parse_date(sys.argv[2])
         days = int(sys.argv[3])
@@ -48,7 +48,7 @@ def main():
 
     elif command == "diff":
         if len(sys.argv) != 4:
-            raise ValueError("使用方法: datecalc diff YYYY-MM-DD YYYY-MM-DD")
+            raise ValueError("次の形にすること: datecalc diff YYYY-MM-DD YYYY-MM-DD")
 
         date1 = parse_date(sys.argv[2])
         date2 = parse_date(sys.argv[3])
@@ -56,7 +56,7 @@ def main():
         print(date_difference(date1, date2))
 
     else:
-        raise ValueError("使用できる機能: weekday, add, diff")
+        raise ValueError("使用できる機能: weekday, add, diff; 次の形にすること:datecalc command YYYY-MM-DD")
 
 
 if __name__ == "__main__":
