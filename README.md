@@ -23,40 +23,44 @@ $ chmod +x datecalc
 
 ## 使用方法
 - 以下の形で実行する
-  `$ ./datecalc <command> YYYY-MM-DD` 
-  commandはそれぞれ
+    `$ ./datecalc <command> YYYY-MM-DD` 
+    commandはそれぞれ
 
-  - **曜日を調べる(weekday)**
-      実行例：
+    - **曜日を調べる(weekday)**
+    
+        実行例：
 
-      ```bash
-      $./datecalc weekday 2026-12-20
-      Sunday
-      ```
+        ```bash
+        $./datecalc weekday 2026-12-20
+        Sunday
+        ```
 
-  - **日付を進める(add)**
-    　実行例：
+    - **日付を進める(add)**
+    
+      　実行例：
 
-      ```bash
-      $./datecalc add 2026-12-20 3
-      2026-12-23
-      ```
+        ```bash
+        $./datecalc add 2026-12-20 3
+        2026-12-23
+        ```
 
-  - **日数差を調べる(diff)**
-    　実行例：
+    - **日数差を調べる(diff)**
+    
+      　実行例：
 
-      ```bash
-      $./datecalc diff 2026-12-20 2027-01-20
-      31
-      ```
+        ```bash
+        $./datecalc diff 2026-12-20 2027-01-20
+        31
+        ```
 
-  - **和暦に変換(wareki)**
-      実行例：
+    - **和暦に変換(wareki)**
 
-      ```bash
-      $./datecalc wareki 2026-12-20
-      令和8年12月20日
-      ```
+        実行例：
+
+        ```bash
+        $./datecalc wareki 2026-12-20
+        令和8年12月20日
+        ```
 
 ## 必要なソフトウェア
 - Python
