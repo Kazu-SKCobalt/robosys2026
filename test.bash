@@ -1,31 +1,76 @@
+
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 Kazuya Sawazaki
 # SPDX-License-Identifier: BSD-3-Clause
 
-ng () {                               # 関数ngの定義（P18と同じ）
-        echo ${1}行目のテスト失敗
-        res=1                          # 失敗したことを記録
+ng () {
+        echo ${1}行目のテスト失敗 >&2
+        res=1
 }
 
-res=0                                  # 0: 失敗なし（ngが呼ばれると1になる）
+res=0
 
-out=$(seq 5 | ./plus)                  # 表の1行目: plusの出力を変数outに記録
-[ "${out}" = 15 ] || ng "$LINENO"      # 期待する出力（15）でなければngを呼び出す
 
-[ "${res}" = 0 ] && echo OK            # 通ったのが（人間に）分かるように表示
-exit $res                    # 終了ステータスを返して終了（機械向け）
-### NORMAL INPUT ###
-out=$(seq 5 | ./plus)
+out=$(./datecalc weekday 2026-12-20)
 [ "$?" = 0 ]      || ng "$LINENO"
-[ "${out}" = 15 ] || ng "$LINENO"
+[ "${out}" = Sunday ] || ng "$LINENO"
 
-### STRANGE INPUT ###
-out=$(echo あ | ./plus)           #計算できない値を入力してみる
-[ "$?" = 1 ]      || ng "$LINENO" #終了ステータスが1なのを確認
-[ "${out}" = "" ] || ng "$LINENO" #上の行と入れ替えるとダメ（なぜ？）
+out=$(./datecalc add 2026-12-20 3)
+[ "$?" = 0 ]      || ng "$LINENO"
+[ "${out}" = 2026-12-23 ] || ng "$LINENO"
 
-out=$(echo | ./plus)              #なにも入力しない
-[ "$?" = 1 ]      || ng "$LINENO" #これも異常終了する
+out=$(./datecalc diff 2026-12-20 2026-12-25)
+[ "$?" = 0 ]      || ng "$LINENO"
+[ "${out}" = 5 ]  || ng "$LINENO"
+
+
+#エラー判定
+out=$(./datecalc weekday 2026-02-30)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc weekday 2026-12)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc weekday)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc weekday 2026-12-20 hello)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc add 2026-12-20 -3)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc add 2026-12-20)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc add 2026-12-20 1.5)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc add 2026-12-20 hello)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc diff 2026-02-30 2026-12-20)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc diff 2026-12-20)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc diff 2026-12-20 2026-12-25 hello)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(./datecalc hello 2026-12-20)
+[ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
 [ "${res}" = 0 ] && echo OK
