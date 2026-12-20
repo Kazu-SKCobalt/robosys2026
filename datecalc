@@ -23,6 +23,23 @@ def date_difference(date1, date2):
     return abs((date2 - date1).days)
 
 
+def wareki(date):
+    eras = [
+        (datetime(2019, 5, 1).date(), "令和"),
+        (datetime(1989, 1, 8).date(), "平成"),
+        (datetime(1926, 12, 25).date(), "昭和"),
+        (datetime(1912, 7, 30).date(), "大正"),
+        (datetime(1868, 1, 25).date(), "明治"),
+    ]
+    for start, name in eras:
+        if date >= start:
+            year = date.year - start.year + 1
+            year_text = "元" if year == 1 else str(year)
+            return f"{name}{year_text}年{date.month}月{date.day}日"
+
+    raise ValueError("明治から令和までしか対応していません")
+
+
 def main():
     if len(sys.argv) < 3:
         raise ValueError("引数が足りません")
@@ -55,8 +72,16 @@ def main():
 
         print(date_difference(date1, date2))
 
+
+    elif command == "wareki":
+        if len(sys.argv) != 3:
+            raise ValueError("次の形にすること: datecalc wareki YYYY-MM-DD")
+
+        date = parse_date(sys.argv[2])
+        print(wareki(date))
+
     else:
-        raise ValueError("使用できる機能: weekday, add, diff; 次の形にすること:datecalc command YYYY-MM-DD")
+        raise ValueError("使用できる機能: weekday, add, diff, wareki; 次の形にすること:datecalc command YYYY-MM-DD")
 
 
 if __name__ == "__main__":
