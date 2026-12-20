@@ -27,38 +27,54 @@ $ chmod +x datecalc
     commandはそれぞれ
 
     - **曜日を調べる(weekday)**
-    
+      
+        ```bash
+        $ ./datecalc weekday YYYY-MM-DD
+        ```
+
         実行例：
 
         ```bash
-        $./datecalc weekday 2026-12-20
+        $ ./datecalc weekday 2026-12-20
         Sunday
         ```
 
     - **日付を進める(add)**
-    
+         
+        ```bash
+        $ ./datecalc add YYYY-MM-DD 日数
+        ```
+
       　実行例：
 
         ```bash
-        $./datecalc add 2026-12-20 3
+        $ ./datecalc add 2026-12-20 3
         2026-12-23
         ```
 
     - **日数差を調べる(diff)**
+
+        ```bash
+        $ ./datecalc diff YYYY-MM-DD YYYY-MM-DD
+        ```
     
       　実行例：
 
         ```bash
-        $./datecalc diff 2026-12-20 2027-01-20
+        $ ./datecalc diff 2026-12-20 2027-01-20
         31
         ```
 
     - **和暦に変換(wareki)**
 
+        ```bash
+        $ ./datecalc wareki YYYY-MM-DD
+        ```
+        
         実行例：
 
         ```bash
-        $./datecalc wareki 2026-12-20
+        $ ./datecalc wareki 2026-12-20
         令和8年12月20日
         ```
 
